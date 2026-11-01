@@ -9,6 +9,7 @@ const GithubIcon = ({ size = 20, className = "" }) => (
 
 const NAV_ITEMS = [
   { label: 'Architecture', href: '#architecture' },
+  { label: 'Simulation', href: '#simulation' },
   { label: 'Threats', href: '#threats' },
   { label: 'Dataset', href: '#dataset' },
   { label: 'Edge ML', href: '#models' },

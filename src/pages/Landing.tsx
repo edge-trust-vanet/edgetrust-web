@@ -17,7 +17,9 @@ import {
   Radio,
   RefreshCw,
   X,
-  Users
+  Users,
+  Play,
+  Video
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Nav from '../components/Nav'
@@ -164,6 +166,12 @@ export default function Landing() {
                 className="bg-white text-black rounded-full px-6 py-2.5 text-xs font-semibold hover:bg-white/90 transition-colors"
               >
                 View Architecture
+              </a>
+              <a
+                href="#simulation"
+                className="bg-white/10 text-white border border-white/20 rounded-full px-5 py-2.5 text-xs font-medium hover:bg-white/20 transition-all inline-flex items-center gap-1.5 backdrop-blur-sm"
+              >
+                <Play size={12} className="fill-white" /> Watch 2-Min Demo
               </a>
               <a
                 href="#models"
@@ -330,11 +338,129 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ── 3.5. LIVE DISCRETE-EVENT CO-SIMULATION WALKTHROUGH ── */}
+      <section id="simulation" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              02 / Co-Simulation Runtime
+            </div>
+            <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white">
+              Live OMNeT++ & SUMO Simulation
+            </h2>
+            <p className="text-white/60 text-sm max-w-2xl mt-2 font-light">
+              Dual-screen experimental validation: OMNeT++ 6.4.0 discrete-event network simulator with Veins 5.2 alongside SUMO 1.22 microscopic arterial traffic mobility.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1 rounded-full text-[11px] font-mono border border-white/10 bg-white/5 text-white/70">
+              1080p · 30 FPS
+            </span>
+            <span className="px-3 py-1 rounded-full text-[11px] font-mono border border-white/10 bg-white/5 text-white/70">
+              210 Active Vehicles
+            </span>
+            <span className="px-3 py-1 rounded-full text-[11px] font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+              Safety PDR: 100.0%
+            </span>
+          </div>
+        </div>
+
+        {/* Video Player Card */}
+        <div className="rounded-2xl border border-white/10 bg-[#0d1017] p-3 sm:p-5 shadow-2xl">
+          <div className="flex items-center justify-between mb-3 px-2 text-xs font-mono">
+            <div className="flex items-center gap-2 text-white/70">
+              <Video size={14} className="text-white/50" />
+              <span>Full-Stack Runtime Execution Video (02:00)</span>
+            </div>
+            <div className="flex items-center gap-4">
+              <a
+                href="/EdgeTrust_Demo_Video.mp4"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="EdgeTrust_Demo_Video.mp4"
+                className="text-[11px] text-white/40 hover:text-white flex items-center gap-1 font-mono transition-colors"
+              >
+                <Download size={12} /> Download Raw MP4
+              </a>
+            </div>
+          </div>
+
+          {/* Video Container */}
+          <div className="relative rounded-xl overflow-hidden bg-black border border-white/10 aspect-video shadow-inner">
+            <video
+              className="w-full h-full object-contain"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/figures/demo_video_poster.jpg"
+            >
+              <source src="/EdgeTrust_Demo_Video.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          {/* 5-Phase Walkthrough Cards */}
+          <div className="mt-5 pt-4 border-t border-white/[0.08]">
+            <div className="text-[11px] font-mono text-white/40 uppercase tracking-widest mb-3">
+              Experimental Execution Phases (00:00 – 02:00)
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {[
+                {
+                  phase: 'Phase 1',
+                  time: '00:00 – 00:30',
+                  title: 'Arterial Traffic & DSRC V2X',
+                  desc: 'Vehicles traverse 2-grid corridors continuously broadcasting 10 Hz BSM beacons to 4 RSUs over IEEE 802.11p.',
+                },
+                {
+                  phase: 'Phase 2',
+                  time: '00:30 – 00:55',
+                  title: 'Edge AI & Tier-3 Fog Consensus',
+                  desc: 'RSUs execute native C++ ML inference across 14 kinematic features; Fog 0 & 1 synchronize regional reputation.',
+                },
+                {
+                  phase: 'Phase 3',
+                  time: '00:55 – 01:15',
+                  title: 'Misbehavior Detection & Firewall',
+                  desc: 'Instantaneous detection of 15 VeReMi attacks; Tier 1 OBU kinematic firewall prunes 34.2% malicious uplink frames.',
+                },
+                {
+                  phase: 'Phase 4',
+                  time: '01:15 – 01:40',
+                  title: 'SDN Adaptive Rerouting',
+                  desc: 'Centralized SDN Controller computes trust-penalized Dijkstra paths, dynamically steering traffic around blackholed nodes.',
+                },
+                {
+                  phase: 'Phase 5',
+                  time: '01:40 – 02:00',
+                  title: 'Consensus & State Persistence',
+                  desc: 'Inter-Fog consensus stabilizes topology; dynamic JSON checkpointing serializes state with 100.0% safety PDR.',
+                },
+              ].map((p, idx) => (
+                <div
+                  key={idx}
+                  className="p-3.5 rounded-xl border border-white/[0.06] bg-[#0c0e14] hover:border-white/20 transition-all"
+                >
+                  <div className="flex items-center justify-between text-[10px] font-mono mb-1.5">
+                    <span className="text-white font-semibold">{p.phase}</span>
+                    <span className="text-white/40">{p.time}</span>
+                  </div>
+                  <h4 className="text-xs font-sans font-medium text-white mb-1 leading-snug">{p.title}</h4>
+                  <p className="text-[11px] text-white/50 font-light leading-relaxed">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── 4. 15-ATTACK VEREMI THREAT MATRIX ── */}
       <section id="threats" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">02 / Threat Taxonomy</div>
+            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">03 / Threat Taxonomy</div>
             <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white">
               15 VeReMi Attack Scenarios
             </h2>
@@ -399,7 +525,7 @@ export default function Landing() {
       <section id="dataset" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">03 / Dataset Provenance</div>
+            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">04 / Dataset Provenance</div>
             <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white mb-4">
               23,970 Multi-Source Records
             </h2>
@@ -512,7 +638,7 @@ export default function Landing() {
       {/* ── 6. 14-FEATURE VECTOR & DECISION IMPORTANCE ── */}
       <section id="features" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="mb-12">
-          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">04 / Feature Space</div>
+          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">05 / Feature Space</div>
           <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white">
             14-Dimensional Input Space (x ∈ ℝ¹⁴)
           </h2>
@@ -593,7 +719,7 @@ export default function Landing() {
       {/* ── 7. TWO-STAGE ML BENCHMARKS & EDGE EVALUATION ── */}
       <section id="models" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="mb-12">
-          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">05 / Edge ML Benchmarks</div>
+          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">06 / Edge ML Benchmarks</div>
           <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white">
             Classifier Performance & Edge Microcontroller Sizing
           </h2>
@@ -732,7 +858,7 @@ export default function Landing() {
       <section id="ablation" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
-            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">06 / Ablation Studies</div>
+            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">07 / Ablation Studies</div>
             <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white mb-4">
               Three-Stage Architectural Ablation
             </h2>
@@ -821,7 +947,7 @@ export default function Landing() {
       {/* ── 9. SCALABILITY, DELAY & ALPHA SENSITIVITY ── */}
       <section id="scalability" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="mb-12">
-          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">07 / Network Robustness</div>
+          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">08 / Network Robustness</div>
           <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white">
             High Density Scalability & Delay Tolerance
           </h2>
@@ -886,7 +1012,7 @@ export default function Landing() {
       <section className="py-16 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="p-8 rounded-2xl border border-white/10 bg-[#0c0e14] flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
-            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-1">08 / Human Factors</div>
+            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-1">09 / Human Factors</div>
             <h3 className="font-instrument-serif text-2xl sm:text-3xl text-white">
               Driver Acceptance & Empirical Survey (150+ Participants)
             </h3>
@@ -906,7 +1032,7 @@ export default function Landing() {
       {/* ── 11. RESEARCH TEAM & SUPERVISION ── */}
       <section id="team" className="py-24 px-6 md:px-12 max-w-7xl mx-auto border-b border-white/[0.08]">
         <div className="mb-12">
-          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">09 / Project Team</div>
+          <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">10 / Project Team</div>
           <h2 className="font-instrument-serif text-3xl sm:text-4xl md:text-5xl text-white">
             Authors & Academic Supervision
           </h2>
@@ -953,7 +1079,7 @@ export default function Landing() {
       <section id="artifacts" className="py-24 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5">
-            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">10 / Artifacts</div>
+            <div className="text-xs font-mono text-white/40 uppercase tracking-widest mb-2">11 / Artifacts</div>
             <h2 className="font-instrument-serif text-3xl sm:text-4xl text-white mb-3">
               Research Manuscript & Code
             </h2>
@@ -1127,6 +1253,16 @@ export default function Landing() {
                 Research & Artifacts
               </div>
               <ul className="space-y-2.5 text-xs">
+                <li>
+                  <a
+                    href="#simulation"
+                    className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
+                  >
+                    <Video size={13} className="text-white/40" />
+                    <span>Live Simulation Video (2:00)</span>
+                    <ArrowRight size={10} className="text-white/40 ml-auto" />
+                  </a>
+                </li>
                 <li>
                   <a
                     href="https://www.kaggle.com/datasets/mouniksai/vehicular-misbehavior-dataset-edgetrust-vanet/data"
