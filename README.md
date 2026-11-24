@@ -1,31 +1,54 @@
 # EdgeTrust-VANET Web Platform
 
-**Interactive Research Portal, Microscopic Mobility Simulation, and Architectural Documentation Platform**
+**Interactive Research Portal, Microscopic Mobility Simulation, Four-Tier Architecture Visualizer, and Research Showcase**
 
 [![React](https://img.shields.io/badge/React-18-blue.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue.svg)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.0%2B-purple.svg)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4%2B-38B2AC.svg)](https://tailwindcss.com/)
 [![Firebase Hosting](https://img.shields.io/badge/Hosting-Firebase-orange.svg)](https://firebase.google.com/)
+[![Submodule](https://img.shields.io/badge/Git%20Submodule-edgetrust--core-blue.svg)](https://github.com/edge-trust-vanet/edgetrust-core)
 [![License](https://img.shields.io/badge/License-Academic%20Research-lightgrey.svg)]()
 
 ---
 
-## Technical Overview
+## Welcome to EdgeTrust-VANET Web
 
-`edgetrust-web` is the public-facing interactive research dissemination, simulation visualization, and documentation platform for the **EdgeTrust-VANET** project.
+`edgetrust-web` is the public-facing interactive research portal, visualization dashboard, and documentation hub for the **EdgeTrust-VANET** project.
 
-While the core C++ simulation engine resides in `edgetrust-core` and the model training workflows reside in `edgetrust-ml`, this web application provides researchers, evaluators, and automotive engineers with an interactive environment to explore:
-1. **Real-Time Microscopic Vehicular Mobility:** A 60 FPS HTML5 Canvas engine modeling Vehicle-to-Vehicle (V2V) and Vehicle-to-Infrastructure (V2I) DSRC beacon exchanges, kinematic trajectories, and live RSU coverage fields.
-2. **Four-Tier Architecture Explorer:** Deep architectural inspection of Tier 1 (OBU Kinematic Firewall), Tier 2 (RSU Edge Inference), Tier 3 (Regional Fog Consensus), and Tier 4 (SDN Adaptive Routing).
-3. **17-Model Benchmark Suite:** Interactive metric filtering, latency-accuracy Pareto frontiers, and confusion matrices across 17 evaluated machine learning architectures.
-4. **16-Threat Taxonomy Matrix:** Interactive classification of vehicular attack models (position spoofing, sudden stop illusions, Sybil phantom vehicles, and blackhole drops).
-5. **Systematic Literature Survey Viewer:** Structured catalog and critical analysis of 285 peer-reviewed vehicular security publications.
-6. **Development Engineering Log:** Chronological technical devlog documenting the progression from SUMO mobility generation to C++ inference unrolling and Veins integration.
+While our C++ discrete-event simulation engine runs in [edgetrust-core](https://github.com/edge-trust-vanet/edgetrust-core) and our model training pipelines run in [edgetrust-ml](https://github.com/edge-trust-vanet/edgetrust-ml), this web application brings everything together visually. It gives researchers, evaluators, and automotive engineers an intuitive, hands-on way to explore how decentralized trust management and edge machine learning protect connected autonomous vehicles in real time.
 
 ---
 
-## Core Capabilities and Architecture
+## What Makes This Platform Unique
+
+Rather than presenting dry tables and static PDF figures, `edgetrust-web` makes vehicular cybersecurity tangible and interactive:
+
+1. **60 FPS Microscopic Mobility Simulator (`VanetCanvas.tsx`)**  
+   A custom HTML5 Canvas engine modeling multi-lane vehicular corridors. Watch vehicles exchange 10 Hz Dedicated Short-Range Communications (DSRC / IEEE 802.11p) Basic Safety Messages (BSMs), see RSU sensing zones, and watch compromised vehicles change from green (trusted) to amber (suspicious) to red (quarantined) as trust degrades.
+
+2. **Four-Tier Architecture Explorer**  
+   An interactive walkthrough explaining each layer of defense:
+   - **Tier 1 (OBU Kinematic Firewall):** How lightweight dead-reckoning checks on the car drop 34.2% of spoofed messages before multi-hop transmission.
+   - **Tier 2 (Edge RSU Engine):** Real-time 14-feature extraction and sub-microsecond C++ machine learning inference.
+   - **Tier 3 (Regional Fog Ledger):** Multi-RSU consensus, vehicle handover tracking, and discrepancy resolution ($|\Delta| > 0.20$).
+   - **Tier 4 (Central SDN Controller):** Dynamic Dijkstra routing that automatically detours critical safety packets around severed or compromised backhaul links.
+
+3. **17-Model Benchmark Suite & Live Explorer**  
+   Filter, compare, and analyze 17 machine learning algorithms evaluated across 3,539 unseen test vehicles. View latency-vs-accuracy Pareto trade-offs, model sizes, and confusion matrices.
+
+4. **16-Attack Misbehavior Taxonomy**  
+   Detailed, interactive breakdowns of vehicular attack models (constant/random position spoofing, sudden stop illusions, Sybil congestion storms, message replays, and blackhole drops) aligned with VeReMi, VeReMi-NextGen, and V-RADD benchmarks.
+
+5. **285-Paper Literature Survey Explorer (`Survey.tsx`)**  
+   A searchable, structured catalog and critical synthesis of 285 peer-reviewed publications covering cryptographic PKI standards, trust management evolution, and vehicular edge computing.
+
+6. **Engineering Devlog & Timeline (`Blog.tsx`)**  
+   A chronological record documenting our engineering journey from initial mathematical formulation to SUMO/Veins co-simulation and SDN fault-tolerance validation.
+
+---
+
+## System Architecture
 
 ```
 edgetrust-web/src/
@@ -40,121 +63,82 @@ edgetrust-web/src/
 └── data/                     # Structured JSON research benchmarks, metrics, and literature survey
 ```
 
-### Microscopic Mobility Simulation (`VanetCanvas.tsx`)
-The hero canvas executes a customized discrete-time kinematic mobility model:
-- Renders dual-direction multi-lane arterial road networks with periodic vehicle insertion.
-- Computes Euclidean distances between vehicles and roadside edge infrastructure.
-- Visualizes 10 Hz DSRC 802.11p beacon broadcasts using expanding wave propagation circles.
-- Dynamically highlights compromised vehicles in real time as they trigger RSU quarantine thresholds.
+---
 
-### Benchmark and Threat Explorer (`Landing.tsx`)
-- Displays exact statistical metrics across 3,539 unseen test vehicles.
-- Allows live switching between Model Families (Bagging, Boosting, Neural Networks, Linear, and Instance-Based).
-- Presents comprehensive ablation study breakdowns and empirical latency trade-offs.
+## Tech Stack
 
-### Systematic Literature Survey (`Survey.tsx`)
-- Categorizes 285 peer-reviewed vehicular security papers into cryptographic schemes, machine learning anomaly detectors, and behavioral trust architectures.
-- Provides search, taxonomy tagging, and gap analysis for future V2X research directions.
+- **Frontend Framework:** React 18 (Functional components with TypeScript)
+- **Build Tool:** Vite 5 (instant Hot Module Replacement)
+- **Styling:** Tailwind CSS with responsive dark-mode styling
+- **Icons:** Lucide React
+- **Routing:** React Router DOM v6
+- **Graphics Engine:** Native HTML5 Canvas 2D Context with `requestAnimationFrame` synchronization
+- **Hosting:** Firebase Hosting with global CDN edge delivery
 
 ---
 
-## Technology Stack
+## Getting Started Locally
 
-- **User Interface Framework:** React 18 (Functional Components with TypeScript)
-- **Application Bundler & Dev Server:** Vite 5
-- **Styling Architecture:** Tailwind CSS with custom academic typography tokens
-- **Routing:** React Router DOM (v6)
-- **Vector Graphics & Icons:** Lucide React
-- **Simulation Graphics:** Native HTML5 Canvas 2D Context
-- **Deployment & Edge Delivery:** Firebase Hosting / Cloudflare Edge CDN
-
----
-
-## Local Development and Deployment
-
-### 1. Prerequisites
-Ensure [Node.js](https://nodejs.org/) (version 18.0.0 or higher) and `npm` are installed:
+### Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) (version 18.0 or higher) and `npm` installed:
 
 ```bash
 node -v
 npm -v
 ```
 
-### 2. Repository Setup and Installation
-Clone the repository and install all project dependencies:
+### Installation
 
-```bash
-git clone https://github.com/edge-trust-vanet/edgetrust-web.git
-cd edgetrust-web
-npm install
-```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/edge-trust-vanet/edgetrust-web.git
+   cd edgetrust-web
+   ```
 
-### 3. Running the Local Development Server
-Launch Vite in development mode with Hot Module Replacement (HMR):
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-```
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in your browser.
 
-Navigate to `http://localhost:5173` in your browser.
+4. **Production Build & Preview:**
+   ```bash
+   npm run build
+   npm run preview
+   ```
 
-### 4. Production Build and Type Checking
-Compile TypeScript and bundle optimized static assets for production:
-
-```bash
-npm run build
-```
-
-The production-ready distribution will be generated in the `dist/` directory.
-
-### 5. Deployment to Firebase Hosting
-Deploy the build artifacts to Firebase:
-
-```bash
-firebase deploy --only hosting
-```
+5. **Deploy to Firebase Hosting:**
+   ```bash
+   firebase deploy --only hosting
+   ```
 
 ---
 
-## Repository Directory Structure
+## Project Ecosystem
 
-```
-edgetrust-web/
-├── README.md                            # Technical web platform documentation
-├── package.json                         # Node dependencies and build scripts
-├── tsconfig.json                        # TypeScript compiler configuration
-├── vite.config.ts                       # Vite build configuration
-├── tailwind.config.js                   # Tailwind utility tokens and palette
-├── firebase.json                        # Firebase hosting and rewrite rules
-├── index.html                           # Root HTML entry point
-├── public/                              # Public static assets, icons, and diagrams
-│   └── architecture.png                 # Reference system architecture diagram
-└── src/
-    ├── main.tsx                         # React application bootstrap
-    ├── App.tsx                          # Route definitions and layout wrapper
-    ├── index.css                        # Global CSS resets and custom scrollbars
-    ├── components/
-    │   ├── Nav.tsx                      # Persistent top navigation bar
-    │   └── VanetCanvas.tsx              # HTML5 canvas vehicular simulation
-    └── pages/
-        ├── Landing.tsx                  # Research portal and interactive benchmark
-        ├── Survey.tsx                   # Systematic literature survey reader
-        ├── Blog.tsx                     # Technical development blog index
-        └── BlogPost.tsx                 # Detailed engineering article reader
-```
+This repository is one of three interconnected components of the **EdgeTrust-VANET** framework:
+
+- **[edgetrust-core](https://github.com/edge-trust-vanet/edgetrust-core)**: The main C++ simulation and edge intelligence engine built on OMNeT++, SUMO, and Veins. Contains full Highway and Erlangen City deployments. Includes `edgetrust-web` as a git submodule.
+- **[edgetrust-ml](https://github.com/edge-trust-vanet/edgetrust-ml)**: Machine learning pipelines, 14-feature leakage-free data extraction, 17-model benchmark suite, and embedded C++ predictor exporter.
+- **[edgetrust-web](https://github.com/edge-trust-vanet/edgetrust-web)**: This repository — the visual demonstration portal, architecture explorer, and research dissemination hub.
 
 ---
 
 ## Research Team and Institutional Affiliation
 
-Developed as part of the **EdgeTrust-VANET** research initiative at **Amrita Vishwa Vidyapeetham, Amrita School of Computing, Coimbatore, India**:
+Developed by **Team 43** under the guidance of **Dr. Neethu M R** at **Amrita Vishwa Vidyapeetham, Amrita School of Computing, Coimbatore, India**:
 
-- **Dr. Neethu M R** - *Project Guide & Assistant Professor, Department of Computer Science and Engineering*
-- **Madisetty Mounik Sai** - *Undergraduate Researcher* (`CB.SC.U4CSE23561`)
-- **Edavalapati Aashiq** - *Undergraduate Researcher* (`CB.SC.U4CSE23560`)
-- **Chitturi Vivek Vardhan** - *Undergraduate Researcher* (`CB.SC.U4CSE23360`)
-- **Nishanth K** - *Undergraduate Researcher* (`CB.SC.U4CSE23523`)
-- **Juturu Naga Abhinava Sai** - *Undergraduate Researcher* (`CB.SC.U4CSE23563`)
+- **Dr. Neethu M R** - *Project Supervisor & Assistant Professor, Department of Computer Science and Engineering* (`mr_neethu@cb.amrita.edu`)
+- **Madisetty Mounik Sai** - *Undergraduate Researcher* (`cb.sc.u4cse23561@cb.students.amrita.edu`)
+- **Edavalapati Aashiq** - *Undergraduate Researcher* (`cb.sc.u4cse23560@cb.students.amrita.edu`)
+- **Chitturi Vivek Vardhan** - *Undergraduate Researcher* (`cb.sc.u4cse23360@cb.students.amrita.edu`)
+- **Nishanth K** - *Undergraduate Researcher* (`cb.sc.u4cse23523@cb.students.amrita.edu`)
+- **Juturu Naga Abhinava Sai** - *Undergraduate Researcher* (`cb.sc.u4cse23563@cb.students.amrita.edu`)
 
 ---
 
